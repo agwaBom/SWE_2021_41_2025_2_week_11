@@ -14,7 +14,7 @@ def train_file_list_to_json(english_file_list: List[str], german_file_list: List
     def process_file(file):
         if '\\' in file:
             file = file.replace('\\', '\\\\')
-        if '/' or '"' in file:
+        if '/' in file or '"' in file:
             file = file.replace('/', '\\/')
             file = file.replace('"', '\\"')
         return file
@@ -27,10 +27,10 @@ def train_file_list_to_json(english_file_list: List[str], german_file_list: List
     # Can this be working?
     processed_file_list = []
     for english_file, german_file in zip(english_file_list, german_file_list):
-        english_file = process_file(english_file)
-        english_file = process_file(german_file)
+        eng = process_file(english_file)
+        ger = process_file(german_file)
 
-        processed_file_list.append(template_end + english_file + template_mid + german_file + template_start)
+        processed_file_list.append(template_start + eng + template_mid + ger + template_end)
     return processed_file_list
 
 
